@@ -171,14 +171,14 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 1.25rem 2r
     };
     if(f.elements['_honey'].value){return}
     var btn=f.querySelector('.send');btn.disabled=true;btn.textContent='Enviando…';
-    var data={_subject:'Hab. '+rec.habitacion+' · '+(rec.estatus.join(', ')||'Sin estatus')+' · '+rec.nombre,_template:'table',_captcha:'false',
+    var data={access_key:'4cb52070-dc71-4a4a-be24-b338a60ea1ff',subject:'Hab. '+rec.habitacion+' · '+(rec.estatus.join(', ')||'Sin estatus')+' · '+rec.nombre,from_name:'Hotel Trinidad Península',
       Nombre:rec.nombre,Habitación:rec.habitacion,Entrada:rec.entrada,Salida:rec.salida,Estatus:rec.estatus.join(', ')||'—',
       'Fecha de la celebración':rec.fechaCelebracion||'—',Agencia:rec.agencia||'—',Pedidos:rec.pedidos.join(', ')||'—',Observaciones:rec.observaciones||'—'};
     try{
-      var r=await fetch('https://formsubmit.co/ajax/yordan.o.calzada2005@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+      var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
       var j=await r.json();
-      if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
-    }catch(x){console.error(x);btn.disabled=false;btn.textContent='Enviar a atención al cliente';err.textContent='No se pudo enviar. Revise su conexión e inténtelo de nuevo.';return}
+      if(!r.ok||j.success!==true)throw new Error(j.message||r.status);
+    }catch(x){console.error(x);btn.disabled=false;btn.textContent='Enviar a atención al cliente';err.textContent='No se pudo enviar ('+(x.message||'sin conexión')+'). Inténtelo de nuevo.';return}
     $('ok-n').textContent=rec.nombre.split(' ')[0];
     $('ok-h').textContent=rec.habitacion;
     f.style.display='none';
